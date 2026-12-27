@@ -2,11 +2,13 @@
 
 Use one video to light another. The source supplies a changing light signal. The target supplies the subject, motion, texture and sound. The renderer estimates how the target’s surfaces face the light, then shades the existing pixels.
 
-[**Watch Two Videos, One Shot** · 82 seconds](https://v3b.fal.media/files/b/0ab82298/P_bo-o976kBZLbUInhVpn_Two-Videos-One-Shot.mp4) &nbsp; · &nbsp; [Download the film](https://github.com/gokayfem/video-light-transfer/releases/download/v2.0.0/Two-Videos-One-Shot.mp4) &nbsp; · &nbsp; [All examples](https://github.com/gokayfem/video-light-transfer/releases/tag/v2.0.0)
+[**Watch the wordless film with sound** · 82 seconds](https://v3b.fal.media/files/b/0ab822e7/nkFSBaPVkVYtSSzqevhtN_Light-Transfer.mp4) &nbsp; · &nbsp; [Download MP4](https://github.com/gokayfem/video-light-transfer/releases/download/v2.1.0/Light-Transfer.mp4) &nbsp; · &nbsp; [All examples](https://github.com/gokayfem/video-light-transfer/releases/tag/v2.0.0)
 
-The full film contains flashing lights. This excerpt transfers the colors of a jellyfish to an opening peony.
+**Contains flashing lights.** Click the cover to watch ten transfers with an instrumental score from ElevenLabs Music v2.5 via fal.
 
-[![An underwater jellyfish and an opening white flower play side by side. A wipe reveals the flower lit by the jellyfish’s changing colors.](docs/assets/peony.webp)](https://v3b.fal.media/files/b/0ab82298/P_bo-o976kBZLbUInhVpn_Two-Videos-One-Shot.mp4)
+[![A portrait split diagonally into magenta, natural and turquoise lighting. Play the film.](docs/assets/cover.jpg)](https://v3b.fal.media/files/b/0ab822e7/nkFSBaPVkVYtSSzqevhtN_Light-Transfer.mp4)
+
+[How the cover and film were made](docs/film.md) · [Earlier captioned cut](https://github.com/gokayfem/video-light-transfer/releases/download/v2.0.0/Two-Videos-One-Shot.mp4)
 
 ## Run the flower example
 

@@ -51,4 +51,6 @@ python system/transfer.py media/originals/23.mp4 media/originals/13.mp4 knight.m
 python tools/showcase.py media my-showcase.mp4
 ```
 
-Rebuilding the showcase needs only the original clips, clean renders and light tracks. It uses Arial and Georgia on macOS and falls back to DejaVu Sans and DejaVu Serif on Linux. Use `fonts-dejavu-core` on Ubuntu.
+The command above builds the original captioned edit. See [the wordless cut](film.md) for the current film, its cover and score.
+
+Rebuilding the captioned showcase needs only the original clips, clean renders and light tracks. It uses Arial and Georgia on macOS and falls back to DejaVu Sans and DejaVu Serif on Linux. Use `fonts-dejavu-core` on Ubuntu.

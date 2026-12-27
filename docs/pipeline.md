@@ -51,4 +51,4 @@ A depth jump can mark the edge of a petal. Treating it as a continuous slope cre
 
 ### 5. Export
 
-The clean render uses the target frame rate, resolution and motion. FFmpeg encodes H.264 video and re-encodes the target sound as AAC when present. [tools/showcase.py](../tools/showcase.py) edits the finished pairs into a separate film. Its wipe, enlarged panels, score and input excerpts are presentation choices. They are absent from the clean renders.
+The clean render uses the target frame rate, resolution and motion. FFmpeg encodes H.264 video and re-encodes the target sound as AAC when present. [tools/visual_cut.py](../tools/visual_cut.py) edits the finished pairs into a [wordless film](film.md). The wipe, crops, tempo changes and score are presentation choices. They are absent from the clean renders.
