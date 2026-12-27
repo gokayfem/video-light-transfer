@@ -1,0 +1,16 @@
+__pycache__/
+.venv/
+.DS_Store
+.env*
+*.mp4
+*.onnx
+*.npz
+*.npy
+*.wav
+*.zip
+*.so
+*.part
+/data/
+/out/
+/bench/
+/media/

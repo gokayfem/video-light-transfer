@@ -1,0 +1,41 @@
+{
+  "probe": {
+    "mean_axis_deg": 0.34784480787637256,
+    "max_axis_deg": 0.6422411977046755,
+    "angular_rms_radius_mae_deg": 1.605756253029453,
+    "rgb_energy_rmse": 0.00784307531646904,
+    "unshadowed_diffuse_rmse": 0.006099550800549035,
+    "diffuse_rmse": 0.011373347300188944,
+    "specular_rmse": 0.008218478689668376,
+    "combined_rmse": 0.005309465460703328,
+    "shadow_region_combined_rmse": 0.015339932946852115,
+    "shadow_fraction": 0.061070033482142856,
+    "global_grade_rmse": 0.050366002390811966
+  },
+  "direct": {
+    "mean_axis_deg": 0.31210054279162563,
+    "max_axis_deg": 0.9862630696900773,
+    "angular_rms_radius_mae_deg": 3.087364291967282,
+    "rgb_energy_rmse": 0.010813839567623582,
+    "unshadowed_diffuse_rmse": 0.007718122654365948,
+    "diffuse_rmse": 0.013218459563938151,
+    "specular_rmse": 0.010022006867906288,
+    "combined_rmse": 0.006145817757185284,
+    "shadow_region_combined_rmse": 0.016873963980883075,
+    "shadow_fraction": 0.061070033482142856,
+    "global_grade_rmse": 0.050366002390811966
+  },
+  "raw_emitter": {
+    "mean_axis_deg": 0.3179105934855743,
+    "max_axis_deg": 0.9580739528002615,
+    "angular_rms_radius_mae_deg": 3.0873224495066496,
+    "rgb_energy_rmse": 0.01081383914951798,
+    "unshadowed_diffuse_rmse": 0.007570823058178207,
+    "diffuse_rmse": 0.013114322964050112,
+    "specular_rmse": 0.009930521662807045,
+    "combined_rmse": 0.006097404804854307,
+    "shadow_region_combined_rmse": 0.016832201295228555,
+    "shadow_fraction": 0.061070033482142856,
+    "global_grade_rmse": 0.050366002390811966
+  }
+}

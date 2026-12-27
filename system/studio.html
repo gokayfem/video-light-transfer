@@ -1,0 +1,115 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Light Transfer Studio</title>
+<style>
+*{box-sizing:border-box}body{background:#10161a;color:#efece3;font:15px/1.55 system-ui;margin:auto;max-width:1440px;padding:30px 4%;color-scheme:dark}
+h1,h2{font:42px Georgia;margin:8px 0}h2{font-size:24px}p{color:#b9c4ca;margin:6px 0 14px}b{font:600 12px system-ui;letter-spacing:2px;color:#edbc71}
+main{display:grid;grid-template-columns:1fr 1fr;gap:22px}section{min-width:0;border-top:1px solid #39464b;padding:12px 0}
+video,img{width:100%;display:block;background:#080c0d}video:not([src]){aspect-ratio:16/9}canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none}
+button,select,a,input::file-selector-button{background:#233037;border:1px solid #46545b;color:#fff;padding:9px 15px;border-radius:5px;cursor:pointer;text-decoration:none;font:600 14px system-ui}input{accent-color:#edbc71}input[type=file]{display:block;margin:10px 0;width:100%}button:hover,select:hover{background:#37464c}.primary{background:#edbc71;color:#131718}.primary:hover{background:#ffdc94}
+nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}
+#scrub{flex:1}label{display:grid;grid-template-columns:125px 1fr 48px;align-items:center;gap:8px;padding:4px 0}output{text-align:right;color:#edbc71}
+footer{position:sticky;bottom:0;background:#182228;padding:10px 18px;margin-top:22px;border-top:2px solid #edbc71}
+[hidden]{display:none!important} @media(max-width:720px){main{display:block}}
+</style>
+<b>LOCAL STUDIO 2 &nbsp; / &nbsp; VIDEO TO VIDEO</b><h1>Light transfer</h1>
+<p>Use two short, continuous MP4 shots. The target keeps its motion, duration and sound. Processing stays on this machine.</p>
+<div id="panel"><main><section><h2>01 &nbsp; Source light</h2>
+<input id=fs type=file accept="video/*"><div style="position:relative"><video id=source muted></video><canvas id=overlay width=900 height=506></canvas></div>
+</section><section><h2>02 &nbsp; Target scene</h2>
+<input id=ft type=file accept="video/*"><video id=target muted></video></section></main>
+<nav><span>Inspect time</span><input id=scrub type=range min=0 max=5 step=.001 value=0><output id=stamp>0.00 s</output></nav>
+<main><section><nav><select id=mode><option value=scene>Ordinary scene</option><option value=probe>Matte sphere</option></select>
+<span id=chooser><select id=active></select> <button id=add>+ Light</button> <button id=remove>Remove</button></span></nav>
+<select id=method><option value="manual">Illuminated surface</option><option value="visible">Visible light or bright patch</option></select><p id=hint></p><div id=lamp></div></section><section><h2>03 &nbsp; Target response</h2>
+<select id=surface><option>Solid surface</option><option>Translucent pale flower</option></select><p id=matHint></p><div id=material></div>
+<nav><button id=save>Save setup</button><button id=importB>Load setup</button><input type=file hidden accept=".json" id=importF></nav>
+<p>Up to 360 frames per shot. The first preview estimates depth for the full target. A short source holds its last light.</p></section></main></div>
+<section hidden id=result><h2 id=rt></h2><img hidden id=still><video hidden id=movie controls></video></section>
+<footer><nav id=actions><button id=preview>Preview frame</button><button class=primary id=render>Render MP4</button><a id=dl download="Relit.mp4" hidden>Download MP4</a><span id=msg role=status>Choose a source and target.</span></nav></footer>
+<script>
+const $=s=>document.getElementById(s),src=$('source'),tgt=$('target'),cv=$('overlay'),ctx=cv.getContext('2d'),q=$('scrub')
+const fresh=()=>({roi:[.05,.05,.95,.95],direction:[-.65,-.3,.68],power:1.3,sigma:18,travel:[0,0],fraction:.25})
+let cfg={lights:[fresh()],settings:[1,.1,1.6]},idx=0,anchor,loaded={},circle
+const selected=()=>cfg.lights[idx],probe=()=>$('mode').value==='probe'
+function statusText(s){$('msg').textContent=s}
+function changed(){if(!$('result').hidden) $('rt').textContent='Previous result'}
+function setup(){return {...cfg,time:+q.value,circle:probe()?circle:null}}
+function draw(){
+ const w=cv.width=src.videoWidth||900,h=cv.height=src.videoHeight||506
+ ctx.lineWidth=w/260;ctx.strokeStyle='#edbc71';ctx.font='bold '+w/28+'px Arial'
+ if(probe()){if(circle){ctx.beginPath();ctx.arc(...circle,0,Math.PI*2);ctx.stroke()}return}
+ if(selected().visible){let [a,b]=selected().anchor;ctx.fillStyle='#fff';ctx.fillRect(a*w-1,b*h-w/45,3,w/22);ctx.fillRect(a*w-w/45,b*h-1,w/22,3)}
+ cfg.lights.forEach((r,i)=>{let [x,y,a,b]=r.roi;ctx.strokeStyle=ctx.fillStyle=i===idx?'#edbc71':'#8ef8ff';ctx.strokeRect(x*w,y*h,(a-x)*w,(b-y)*h);ctx.fillText(i+1,x*w+5,y*h+w/25)})
+}
+$('method').onchange=e=>{selected().visible=e.target.value==='visible';controls();changed()}
+$('surface').onchange=e=>{cfg.petals=!!e.target.selectedIndex;controls();changed()}
+function pos(e){let b=cv.getBoundingClientRect();return [(e.clientX-b.x)/b.width,(e.clientY-b.y)/b.height].map(v=>Math.max(0,Math.min(1,v)))}
+cv.onpointerdown=e=>{if(!src.videoWidth)return;anchor=pos(e);cv.setPointerCapture(e.pointerId)}
+cv.onpointermove=e=>{if(!anchor)return
+ const [x,y]=anchor,[a,b]=pos(e)
+ if(probe())circle=[x*cv.width,y*cv.height,Math.hypot((x-a)*cv.width,(y-b)*cv.height)]
+ else if(Math.abs(x-a)>.01&&Math.abs(y-b)>.01)selected().roi=[Math.min(x,a),Math.min(y,b),Math.max(x,a),Math.max(y,b)]
+ draw();changed()}
+cv.onlostpointercapture=()=>anchor=null
+function controls(){
+ $('method').hidden=$('chooser').hidden=$('lamp').hidden=probe()
+ $('hint').textContent=probe()?'Drag from the center of a fixed matte sphere to its edge.':'Drag a box over a pale surface or lamp. Set the light direction as seen from the target camera. Positive X goes right, Y down, Z toward you. Travel follows the bright spot relative to frame center.'
+ $('active').replaceChildren(...cfg.lights.map((r,i)=>new Option('Light '+(i+1),i)));$('active').value=idx
+ function sliders(id,fields){
+ $(id).replaceChildren()
+ for(const [name,arr,key,min,max,step] of fields){
+ let l=document.createElement('label'),s=document.createElement('input'),v=document.createElement('output')
+ Object.assign(s,{type:'range',min,max,step,value:arr[key]});v.value=s.value
+ s.oninput=()=>{arr[key]=+s.value;v.value=s.value;draw();changed()};l.append(name,s,v);$(id).append(l)
+ }}
+ let r=selected(); r.smoothing??=1.35
+ cfg.guard??=0;cfg.meter??=0;r.anchor??=[.5,.55];r.offset??=.25
+ $('method').value=r.visible?'visible':'manual'
+ $('surface').selectedIndex=cfg.petals?1:0
+ if(r.visible&&!probe())$('hint').textContent='Box one bright patch. Its position and size estimate light direction and spread. Place the cross on the subject. Light depth is measured in image heights. Positive values face the camera. Avoid zero.'
+ $('matHint').textContent=cfg.petals?'For one pale bloom on a darker background. Preserves fine folds and softens light through overlapping petals.':'Edge protection reduces bright fringes on hair. Exposure match keeps overall brightness closer to the source.'
+ const light=r.visible ? [['Subject X',r.anchor,0,0,1,.01],['Subject Y',r.anchor,1,0,1,.01],['Light depth',r,'offset',-1,1,.01]] :
+ [...['X','Y','Z'].map((a,i)=>['Direction '+a,r.direction,i,-1,1,.01]),['Softness °',r,'sigma',4,55,1],['Travel X',r.travel,0,-5,5,.05],['Travel Y',r.travel,1,-5,5,.05]]
+ sliders('lamp',[...light,['Power',r,'power',0,3,.01],['Bright fraction',r,'fraction',.01,1,.01],['Path smoothing',r,'smoothing',0,3,.05]])
+ const options=cfg.petals?[]:[['Exposure match',cfg,'meter',0,1,.01],['Edge protection',cfg,'guard',0,1,.01]]
+ sliders('material',[['Relief',cfg.settings,0,.1,2.5,.01],['Gloss',cfg.settings,1,0,.6,.01],['Exposure',cfg.settings,2,.1,4,.01],...options])
+ draw()
+}
+$('active').onchange=e=>{idx=+e.target.value;controls()}
+$('mode').onchange=()=>{controls();changed()}
+$('add').onclick=()=>{idx=cfg.lights.length;cfg.lights.push(fresh());controls();changed()}
+$('remove').onclick=()=>{if(cfg.lights.length>1){cfg.lights.splice(idx,1);idx=0;controls();changed()}}
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(setup(),null,2)]));a.download='rig.json';a.click()}
+$('importB').onclick=()=>$('importF').click()
+$('importF').onchange=async e=>{try{let c=JSON.parse(await e.target.files[0].text());if(!c.lights?.length||!c.settings)throw Error('Choose a saved Studio setup');cfg=c;circle=c.circle;idx=0;$('mode').value=circle?'probe':'scene';controls();changed()}catch(err){statusText(err)}}
+q.oninput=()=>{for(let v of [src,tgt])if(v.duration)v.currentTime=Math.min(+q.value,v.duration-.0001);$('stamp').value=(+q.value).toFixed(2)+' s';changed()}
+async function run(name,body,done){
+ $('panel').inert=$('actions').inert=true
+ statusText(name==='preview'||name==='render'?'Processing locally. This may take a minute…':'Reading shot…')
+ try{
+ let r=await fetch(name,{method:'POST',body})
+ if(!r.ok)throw Error(await r.text())
+ done(await r.blob());statusText('Ready')
+ }catch(err){statusText(err.message)}finally{$('panel').inert=$('actions').inert=false}
+}
+function swap(el,url){if(el.src)URL.revokeObjectURL(el.src);el.src=url}
+for(let [k,v] of [['fs',src],['ft',tgt]]){
+ v.onloadedmetadata=()=>{q.max=tgt.duration||src.duration;q.value=0;q.oninput();draw()}
+ $(k).onchange=e=>{let file=e.target.files[0];if(!file)return;loaded[v.id]=false;changed()
+ run(v.id,file,()=>{swap(v,URL.createObjectURL(file));loaded[v.id]=true})}
+}
+for(let mode of ['preview','render'])$(mode).onclick=()=>{
+ if(!loaded.source||!loaded.target)return statusText('Load both videos first.')
+ if(probe()&&!circle)return statusText('Draw a circle on the source.')
+ if(!probe()&&cfg.lights.some(l=>!l.visible&&!Math.hypot(...l.direction)))return statusText('Each light needs a direction.')
+ $('movie').pause()
+ run(mode,JSON.stringify(setup()),blob=>{
+ let preview=mode==='preview',url=URL.createObjectURL(blob)
+ $('result').hidden=false;$('movie').hidden=$('dl').hidden=preview;$('still').hidden=!preview
+ $('rt').textContent=preview?'Preview at '+$('stamp').value:'Finished shot'
+ swap(preview?$('still'):$('movie'),url)
+ if(!preview)$('dl').href=url
+ $('result').scrollIntoView({behavior:'smooth'})
+ })
+}
+controls()
+</script>

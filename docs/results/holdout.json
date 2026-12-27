@@ -1,0 +1,15 @@
+{
+  "mean_axis_deg": 0.5528860367064499,
+  "max_axis_deg": 1.089274339255858,
+  "spread_mae_deg": 1.3340346266158905,
+  "best_fixed_spread_mae_deg": 4.839839188509706,
+  "shadow_fraction": 0.0800967261904762,
+  "previous": {
+    "rgb_rmse": 0.010393133028979634,
+    "shadow_rmse": 0.034691417765413096
+  },
+  "revised": {
+    "rgb_rmse": 0.00722755227686494,
+    "shadow_rmse": 0.0214994845164419
+  }
+}

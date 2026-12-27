@@ -1,0 +1,40 @@
+{
+  "name": "Jellyfish",
+  "lights": [
+    {
+      "roi": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "direction": [
+        -0.65,
+        -0.7,
+        0.56
+      ],
+      "sigma": 20,
+      "power": 1.77,
+      "fraction": 0.105,
+      "travel": [
+        0,
+        0
+      ],
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "tint": [
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "settings": [
+    0.924,
+    0.04,
+    1.25
+  ],
+  "petals": true
+}
